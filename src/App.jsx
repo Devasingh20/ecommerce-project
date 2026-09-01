@@ -2,10 +2,10 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router'
 import './App.css'
-import { HomePage } from './Pages/HomePage.jsx'
-import { CheckoutPage } from './Pages/CheckoutPage.jsx'
-import { OrdersPage } from './Pages/OrdersPage.jsx'
-import { TrackingPage } from './Pages/TrackingPage.jsx'
+import { HomePage } from './Pages/home/HomePage.jsx'
+import { CheckoutPage } from './Pages/checkout/CheckoutPage.jsx'
+import { OrdersPage } from './Pages/orders/OrdersPage.jsx'
+import { TrackingPage } from './Pages/tracking/TrackingPage.jsx'
 
 function App() {
   const [cart, setCart] = useState([]);
