@@ -10,10 +10,11 @@ import { TrackingPage } from './Pages/tracking/TrackingPage.jsx'
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get('/api/cart-items/?expand=product')
-      .then((response) => {
-        setCart(response.data);
-      })
+    const fetchDataApp = async () => {
+      const response = await axios.get('/api/cart-items/?expand=product')
+      setCart(response.data);
+    }
+    fetchDataApp();
   }, []);
   return (
     <Routes>
