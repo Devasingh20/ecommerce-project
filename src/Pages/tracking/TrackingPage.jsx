@@ -2,10 +2,10 @@ import { NavLink } from "react-router";
 import './Tracking.css'
 import { Header } from '../../components/Header'
 
-export function TrackingPage() {
+export function TrackingPage({ cart }) {
     return (
         <>
-            <Header />
+            <Header cart={cart} />
             <title>Tracking</title>
              <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
             <div className="tracking-page">
