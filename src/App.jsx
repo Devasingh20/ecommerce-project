@@ -6,6 +6,7 @@ import { HomePage } from './Pages/home/HomePage.jsx'
 import { CheckoutPage } from './Pages/checkout/CheckoutPage.jsx'
 import { OrdersPage } from './Pages/orders/OrdersPage.jsx'
 import { TrackingPage } from './Pages/tracking/TrackingPage.jsx'
+import { NotFoundPage } from './Pages/NotFoundPage.jsx'
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -34,6 +35,10 @@ function App() {
       <Route
         path="tracking/:orderId/:productId"
         element={<TrackingPage cart={cart} />} />
+
+      <Route
+        path="*"
+        element={<NotFoundPage cart={cart} />} />
     </Routes>
   )
 }
