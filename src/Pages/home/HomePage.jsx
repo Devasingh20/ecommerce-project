@@ -4,7 +4,7 @@ import { Header } from '../../components/Header'
 import './HomePage.css';
 import { ProductsGrid } from './ProductsGrid.jsx';
 //import { products } from '../../starting-code/data/products'
-export function HomePage({ cart }) {
+export function HomePage({ cart, loadCart }) {
     /*
    ============================================================
    TESTING DATA FETCHING: FETCH API vs AXIOS
@@ -76,7 +76,7 @@ export function HomePage({ cart }) {
             <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
             <Header cart={cart} />
             <div className="home-page">
-                <ProductsGrid products={products} />
+                <ProductsGrid products={products} loadCart={loadCart} />
             </div>
         </>
     )

@@ -10,18 +10,19 @@ import { NotFoundPage } from './Pages/NotFoundPage.jsx'
 
 function App() {
   const [cart, setCart] = useState([]);
+  const loadCart = async () => {
+    const response = await axios.get('/api/cart-items/?expand=product')
+    setCart(response.data);
+  }
   useEffect(() => {
-    const fetchDataApp = async () => {
-      const response = await axios.get('/api/cart-items/?expand=product')
-      setCart(response.data);
-    }
-    fetchDataApp();
+
+    loadCart();
   }, []);
   return (
     <Routes>
       <Route
         index
-        element={<HomePage cart={cart} />} />
+        element={<HomePage cart={cart} loadCart={loadCart} />} />
 
 
       <Route
