@@ -1,7 +1,7 @@
 import { DeliveryOption } from "./DeliveryOption.jsx";
 import { CartItemDetails } from "./cartItemDetails.jsx";
 import { DeliveryDate } from "./DeliveryDate.jsx";
-export function OrderSummary({ cart, deliveryOptions }) {
+export function OrderSummary({ cart, deliveryOptions, loadCart }) {
     return (
         <div className="order-summary">
             {
@@ -12,7 +12,7 @@ export function OrderSummary({ cart, deliveryOptions }) {
                             <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions} />
                             <div className="cart-item-details-grid">
                                 <CartItemDetails cartItem={cartItem} />
-                                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions} />
+                                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart} />
                             </div>
                         </div>
                     )
