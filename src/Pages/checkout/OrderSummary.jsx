@@ -17,7 +17,7 @@ export function OrderSummary({ cart, deliveryOptions, loadCart }) {
 
                             <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions} />
                             <div className="cart-item-details-grid">
-                                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} />
+                                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} loadCart={loadCart} />
                                 <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart} />
                             </div>
                         </div>
