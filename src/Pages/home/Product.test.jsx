@@ -1,4 +1,4 @@
-import { it, expect, describe, vi } from 'vitest';
+import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { formatMoney } from '../../utils/money';
 import { render, screen } from '@testing-library/react';
 import { Product } from './Product';
@@ -9,8 +9,12 @@ import axios from 'axios';
 vi.mock('axios');
 //integration test for the product component
 describe('Product Component', () => {
-    it('displays the product details correctly', () => {
-        const product = {
+    let product;
+    let loadCart;
+
+    //we use beforeEach to reset the mock functions before each test. this is important because we want to make sure that the mock functions are not affected by the previous tests. if we don't reset the mock functions, they will keep track of the calls made to them and cause unexpected behavior in the tests.
+    beforeEach(() => {
+        product = {
             id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
             image: "images/products/athletic-cotton-socks-6-pairs.jpg",
             name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
@@ -21,8 +25,12 @@ describe('Product Component', () => {
             priceCents: 1090,
             keywords: ["socks", "sports", "apparel"]
         }
+        loadCart = vi.fn();
+    })
+
+    it('displays the product details correctly', () => {
         //mock the loadCart function because it is passed as a prop to the Product component and connected to the cart context, which is not available in this test environment. We just want to test the rendering of the product component, not the functionality of the loadCart function. if we use the actual loadCart it might be change the state of the cart and cause unexpected behavior in the test. so we will use a mock function instead. vi creates a fake function that does not do anything. and this fake function is called Mock.
-        const loadCart = vi.fn();
+
 
         render(<Product product={product} loadCart={loadCart} />);
 
@@ -36,18 +44,6 @@ describe('Product Component', () => {
 
     //User intetraction test for the product component
     it('adds the product to the cart', async () => {
-        const product = {
-            id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-            image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-            name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-            rating: {
-                stars: 4.5,
-                count: 87
-            },
-            priceCents: 1090,
-            keywords: ["socks", "sports", "apparel"]
-        }
-        const loadCart = vi.fn();
 
         render(<Product product={product} loadCart={loadCart} />);
         //here we use userEvent.setup() to create a user object that simulates the user interactions with the component. then we use user.click() to click on the add to cart button. this will trigger the addToCart function in the Product component.
